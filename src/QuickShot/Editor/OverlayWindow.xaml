@@ -1,0 +1,134 @@
+<Window x:Class="QuickShot.Editor.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:QuickShot.Editor"
+        WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True"
+        Background="Black" ShowInTaskbar="False" Topmost="True"
+        WindowStartupLocation="Manual" Focusable="True" FocusVisualStyle="{x:Null}"
+        SnapsToDevicePixels="True" Title="QuickShot 截图">
+  <Window.Resources>
+    <Style x:Key="ToolBtn" TargetType="Button">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#EEEEEE"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="5,3"/>
+      <Setter Property="Margin" Value="1,0"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="4"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#3AFFFFFF"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#55FFFFFF"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.35"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Sep" TargetType="Border">
+      <Setter Property="Width" Value="1"/>
+      <Setter Property="Background" Value="#44FFFFFF"/>
+      <Setter Property="Margin" Value="4,3"/>
+    </Style>
+  </Window.Resources>
+  <Grid x:Name="Root" Background="Transparent">
+    <Image x:Name="BaseImage" Stretch="Fill"/>
+    <Canvas x:Name="DimCanvas" IsHitTestVisible="False">
+      <Rectangle x:Name="DimTop" Fill="#66000000"/>
+      <Rectangle x:Name="DimLeft" Fill="#66000000"/>
+      <Rectangle x:Name="DimRight" Fill="#66000000"/>
+      <Rectangle x:Name="DimBottom" Fill="#66000000"/>
+    </Canvas>
+    <local:AnnotationLayer x:Name="AnnLayer"/>
+    <Rectangle x:Name="HoverRect" Stroke="#FF00E5FF" StrokeThickness="2" Visibility="Collapsed" IsHitTestVisible="False"
+               HorizontalAlignment="Left" VerticalAlignment="Top"/>
+    <Rectangle x:Name="SelBorder" Stroke="#FF2B7FFF" StrokeThickness="1.5" Visibility="Collapsed" IsHitTestVisible="False"
+               HorizontalAlignment="Left" VerticalAlignment="Top"/>
+    <Canvas x:Name="HandleCanvas" Visibility="Collapsed" IsHitTestVisible="False"/>
+    <Border x:Name="SizeLabel" Background="#CC202020" CornerRadius="3" Padding="6,2"
+            Visibility="Collapsed" IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Top">
+      <TextBlock x:Name="SizeText" Foreground="White" FontSize="12" FontFamily="Consolas"/>
+    </Border>
+    <local:LoupeControl x:Name="Loupe" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+    <Border x:Name="Toolbar" Background="#F2262626" CornerRadius="6" Padding="4"
+            Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top"
+            BorderBrush="#3AFFFFFF" BorderThickness="1">
+      <StackPanel x:Name="ToolbarPanel" Orientation="Horizontal">
+        <Button x:Name="ToolRect" Style="{StaticResource ToolBtn}" Tag="Rect" Click="Tool_Click" ToolTip="矩形 (R)">
+          <Path Data="M2,3 H16 V13 H2 Z" Stroke="#EEEEEE" StrokeThickness="1.6" Width="18" Height="16" Stretch="Uniform"/>
+        </Button>
+        <Button x:Name="ToolEllipse" Style="{StaticResource ToolBtn}" Tag="Ellipse" Click="Tool_Click" ToolTip="椭圆 (E)">
+          <Ellipse Width="16" Height="12" Stroke="#EEEEEE" StrokeThickness="1.6"/>
+        </Button>
+        <Button x:Name="ToolArrow" Style="{StaticResource ToolBtn}" Tag="Arrow" Click="Tool_Click" ToolTip="箭头 (A)">
+          <Path Data="M2,14 L14,2 M14,2 H8 M14,2 V8" Stroke="#EEEEEE" StrokeThickness="1.8" Width="16" Height="16" Stretch="Uniform"/>
+        </Button>
+        <Button x:Name="ToolLine" Style="{StaticResource ToolBtn}" Tag="Line" Click="Tool_Click" ToolTip="直线 (L)">
+          <Path Data="M2,14 L14,2" Stroke="#EEEEEE" StrokeThickness="1.8" Width="16" Height="16" Stretch="Uniform"/>
+        </Button>
+        <Button x:Name="ToolPen" Style="{StaticResource ToolBtn}" Tag="Pen" Click="Tool_Click" ToolTip="画笔 (P)">
+          <Path Data="M2,14 C5,6 8,15 11,7 C12,5 14,4 15,3" Stroke="#EEEEEE" StrokeThickness="1.8" Width="16" Height="16" Stretch="Uniform"/>
+        </Button>
+        <Button x:Name="ToolHighlighter" Style="{StaticResource ToolBtn}" Tag="Highlighter" Click="Tool_Click" ToolTip="荧光笔 (H)">
+          <Path Data="M3,13 L11,5 L14,8 L6,16 Z" Fill="#88FFCC00" Stroke="#EEEEEE" StrokeThickness="1.2" Width="16" Height="16" Stretch="Uniform"/>
+        </Button>
+        <Button x:Name="ToolText" Style="{StaticResource ToolBtn}" Tag="Text" Click="Tool_Click" ToolTip="文字 (T)">
+          <TextBlock Text="T" FontWeight="Bold" FontSize="15" Foreground="#EEEEEE"/>
+        </Button>
+        <Button x:Name="ToolNumber" Style="{StaticResource ToolBtn}" Tag="Number" Click="Tool_Click" ToolTip="序号 (N)">
+          <TextBlock Text="①" FontSize="15" Foreground="#EEEEEE"/>
+        </Button>
+        <Button x:Name="ToolMosaic" Style="{StaticResource ToolBtn}" Tag="Mosaic" Click="Tool_Click" ToolTip="马赛克 (M)">
+          <Path Data="M2,2h5v5h-5z M9,2h5v5h-5z M2,9h5v5h-5z M9,9h5v5h-5z" Fill="#CCCCCC" Width="16" Height="16" Stretch="Uniform"/>
+        </Button>
+        <Button x:Name="ToolBlur" Style="{StaticResource ToolBtn}" Tag="Blur" Click="Tool_Click" ToolTip="模糊 (B)">
+          <Path Data="M9,2 C12,6 15,8 15,11 A6,6 0 1 1 3,11 C3,8 6,6 9,2 Z" Stroke="#EEEEEE" StrokeThickness="1.5" Width="16" Height="16" Stretch="Uniform"/>
+        </Button>
+        <Border Style="{StaticResource Sep}"/>
+        <Button Style="{StaticResource ToolBtn}" Tag="#FF3B30" Click="Color_Click" ToolTip="红色"><Border Width="14" Height="14" Background="#FF3B30" CornerRadius="3"/></Button>
+        <Button Style="{StaticResource ToolBtn}" Tag="#FF9500" Click="Color_Click" ToolTip="橙色"><Border Width="14" Height="14" Background="#FF9500" CornerRadius="3"/></Button>
+        <Button Style="{StaticResource ToolBtn}" Tag="#FFCC00" Click="Color_Click" ToolTip="黄色"><Border Width="14" Height="14" Background="#FFCC00" CornerRadius="3"/></Button>
+        <Button Style="{StaticResource ToolBtn}" Tag="#34C759" Click="Color_Click" ToolTip="绿色"><Border Width="14" Height="14" Background="#34C759" CornerRadius="3"/></Button>
+        <Button Style="{StaticResource ToolBtn}" Tag="#007AFF" Click="Color_Click" ToolTip="蓝色"><Border Width="14" Height="14" Background="#007AFF" CornerRadius="3"/></Button>
+        <Button Style="{StaticResource ToolBtn}" Tag="#AF52DE" Click="Color_Click" ToolTip="紫色"><Border Width="14" Height="14" Background="#AF52DE" CornerRadius="3"/></Button>
+        <Button Style="{StaticResource ToolBtn}" Tag="#000000" Click="Color_Click" ToolTip="黑色"><Border Width="14" Height="14" Background="#000000" CornerRadius="3" BorderBrush="#888" BorderThickness="1"/></Button>
+        <Button Style="{StaticResource ToolBtn}" Tag="#FFFFFF" Click="Color_Click" ToolTip="白色"><Border Width="14" Height="14" Background="#FFFFFF" CornerRadius="3"/></Button>
+        <ComboBox x:Name="WidthBox" Width="50" FontSize="12" Margin="4,0" VerticalAlignment="Center" ToolTip="线宽" SelectionChanged="WidthBox_Changed"/>
+        <ComboBox x:Name="FontBox" Width="50" FontSize="12" Margin="2,0" VerticalAlignment="Center" ToolTip="字号" SelectionChanged="FontBox_Changed"/>
+        <Border Style="{StaticResource Sep}"/>
+        <Button x:Name="UndoBtn" Style="{StaticResource ToolBtn}" Click="Undo_Click" ToolTip="撤销 (Ctrl+Z)">
+          <TextBlock Text="↶" FontSize="16" Foreground="#EEEEEE"/>
+        </Button>
+        <Button x:Name="RedoBtn" Style="{StaticResource ToolBtn}" Click="Redo_Click" ToolTip="重做 (Ctrl+Y)">
+          <TextBlock Text="↷" FontSize="16" Foreground="#EEEEEE"/>
+        </Button>
+        <Border Style="{StaticResource Sep}"/>
+        <Button Style="{StaticResource ToolBtn}" Content="贴图" Click="Pin_Click" ToolTip="钉到屏幕"/>
+        <Button Style="{StaticResource ToolBtn}" Content="长截图" Click="Scroll_Click" ToolTip="滚动长截图"/>
+        <Button Style="{StaticResource ToolBtn}" Content="OCR" Click="Ocr_Click" ToolTip="识别选区文字"/>
+        <Border Style="{StaticResource Sep}"/>
+        <Button Style="{StaticResource ToolBtn}" Content="保存" Click="Save_Click" ToolTip="保存 (Ctrl+S)"/>
+        <Button Style="{StaticResource ToolBtn}" Content="复制" Click="Copy_Click" ToolTip="复制并关闭 (Enter)" FontWeight="Bold"/>
+        <Button Style="{StaticResource ToolBtn}" Content="✕" Click="Cancel_Click" ToolTip="取消 (Esc)"/>
+      </StackPanel>
+    </Border>
+    <Border x:Name="ScrollHint" Background="#E6202020" CornerRadius="6" Padding="10,6"
+            Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Top">
+      <TextBlock Foreground="White" FontSize="13" Text="长截图：拖拽选择滚动区域，Enter/双击 开始，Esc 取消"/>
+    </Border>
+    <Canvas x:Name="EditCanvas"/>
+  </Grid>
+</Window>

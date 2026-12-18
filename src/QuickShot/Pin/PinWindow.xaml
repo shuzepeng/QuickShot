@@ -1,0 +1,17 @@
+<Window x:Class="QuickShot.Pin.PinWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" Topmost="True" ResizeMode="NoResize"
+        WindowStartupLocation="Manual" Title="QuickShot 贴图">
+  <Border x:Name="Frame" Margin="10" Background="White" BorderBrush="#44000000" BorderThickness="1" CornerRadius="2">
+    <Border.Effect>
+      <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.45"/>
+    </Border.Effect>
+    <Grid>
+      <Image x:Name="Img" Stretch="Uniform"/>
+      <Thumb x:Name="Grip" Width="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+             Cursor="SizeNWSE" DragDelta="Grip_DragDelta" Opacity="0" Background="Transparent"/>
+    </Grid>
+  </Border>
+</Window>
