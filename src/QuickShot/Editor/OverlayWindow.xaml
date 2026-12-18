@@ -68,61 +68,75 @@
             BorderBrush="#3AFFFFFF" BorderThickness="1">
       <StackPanel x:Name="ToolbarPanel" Orientation="Horizontal">
         <Button x:Name="ToolRect" Style="{StaticResource ToolBtn}" Tag="Rect" Click="Tool_Click" ToolTip="矩形 (R)">
-          <Path Data="M2,3 H16 V13 H2 Z" Stroke="#EEEEEE" StrokeThickness="1.6" Width="18" Height="16" Stretch="Uniform"/>
+          <Path Data="M3,4 H15 V14 H3 Z" Stroke="#E8E8E8" StrokeThickness="1.6" StrokeLineJoin="Round" Width="18" Height="18" Stretch="Uniform"/>
         </Button>
         <Button x:Name="ToolEllipse" Style="{StaticResource ToolBtn}" Tag="Ellipse" Click="Tool_Click" ToolTip="椭圆 (E)">
-          <Ellipse Width="16" Height="12" Stroke="#EEEEEE" StrokeThickness="1.6"/>
+          <Ellipse Width="15" Height="11" Stroke="#E8E8E8" StrokeThickness="1.6"/>
         </Button>
         <Button x:Name="ToolArrow" Style="{StaticResource ToolBtn}" Tag="Arrow" Click="Tool_Click" ToolTip="箭头 (A)">
-          <Path Data="M2,14 L14,2 M14,2 H8 M14,2 V8" Stroke="#EEEEEE" StrokeThickness="1.8" Width="16" Height="16" Stretch="Uniform"/>
+          <Path Data="M3,15 L15,3 M15,3 H9 M15,3 V9" Stroke="#E8E8E8" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="18" Height="18" Stretch="Uniform"/>
         </Button>
         <Button x:Name="ToolLine" Style="{StaticResource ToolBtn}" Tag="Line" Click="Tool_Click" ToolTip="直线 (L)">
-          <Path Data="M2,14 L14,2" Stroke="#EEEEEE" StrokeThickness="1.8" Width="16" Height="16" Stretch="Uniform"/>
+          <Path Data="M3,15 L15,3" Stroke="#E8E8E8" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="18" Height="18" Stretch="Uniform"/>
         </Button>
         <Button x:Name="ToolPen" Style="{StaticResource ToolBtn}" Tag="Pen" Click="Tool_Click" ToolTip="画笔 (P)">
-          <Path Data="M2,14 C5,6 8,15 11,7 C12,5 14,4 15,3" Stroke="#EEEEEE" StrokeThickness="1.8" Width="16" Height="16" Stretch="Uniform"/>
+          <Path Data="M3,15 C6,7 9,16 12,8 C13,6 14,5 15,4" Stroke="#E8E8E8" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="18" Height="18" Stretch="Uniform"/>
         </Button>
         <Button x:Name="ToolHighlighter" Style="{StaticResource ToolBtn}" Tag="Highlighter" Click="Tool_Click" ToolTip="荧光笔 (H)">
-          <Path Data="M3,13 L11,5 L14,8 L6,16 Z" Fill="#88FFCC00" Stroke="#EEEEEE" StrokeThickness="1.2" Width="16" Height="16" Stretch="Uniform"/>
+          <Path Data="M4,12 L11,5 L14,8 L7,15 Z" Fill="#66FFCC00" Stroke="#E8E8E8" StrokeThickness="1.4" StrokeLineJoin="Round" Width="18" Height="18" Stretch="Uniform"/>
         </Button>
         <Button x:Name="ToolText" Style="{StaticResource ToolBtn}" Tag="Text" Click="Tool_Click" ToolTip="文字 (T)">
-          <TextBlock Text="T" FontWeight="Bold" FontSize="15" Foreground="#EEEEEE"/>
+          <TextBlock Text="T" FontWeight="Bold" FontSize="15" Foreground="#E8E8E8"/>
         </Button>
         <Button x:Name="ToolNumber" Style="{StaticResource ToolBtn}" Tag="Number" Click="Tool_Click" ToolTip="序号 (N)">
-          <TextBlock Text="①" FontSize="15" Foreground="#EEEEEE"/>
+          <TextBlock Text="①" FontSize="15" Foreground="#E8E8E8"/>
         </Button>
         <Button x:Name="ToolMosaic" Style="{StaticResource ToolBtn}" Tag="Mosaic" Click="Tool_Click" ToolTip="马赛克 (M)">
-          <Path Data="M2,2h5v5h-5z M9,2h5v5h-5z M2,9h5v5h-5z M9,9h5v5h-5z" Fill="#CCCCCC" Width="16" Height="16" Stretch="Uniform"/>
+          <Grid Width="18" Height="18">
+            <Path Data="M3,3 h5 v5 h-5 z M10,10 h5 v5 h-5 z" Fill="#DDDDDD" Stretch="Uniform"/>
+            <Path Data="M10,3 h5 v5 h-5 z M3,10 h5 v5 h-5 z" Stroke="#E8E8E8" StrokeThickness="1.2" Stretch="Uniform"/>
+          </Grid>
         </Button>
         <Button x:Name="ToolBlur" Style="{StaticResource ToolBtn}" Tag="Blur" Click="Tool_Click" ToolTip="模糊 (B)">
-          <Path Data="M9,2 C12,6 15,8 15,11 A6,6 0 1 1 3,11 C3,8 6,6 9,2 Z" Stroke="#EEEEEE" StrokeThickness="1.5" Width="16" Height="16" Stretch="Uniform"/>
+          <Path Data="M9,2 C12,6 15,8 15,11 A6,6 0 1 1 3,11 C3,8 6,6 9,2 Z" Stroke="#E8E8E8" StrokeThickness="1.6" StrokeLineJoin="Round" Width="18" Height="18" Stretch="Uniform"/>
         </Button>
         <Border Style="{StaticResource Sep}"/>
         <Button Style="{StaticResource ToolBtn}" Tag="#FF3B30" Click="Color_Click" ToolTip="红色"><Border Width="14" Height="14" Background="#FF3B30" CornerRadius="3"/></Button>
-        <Button Style="{StaticResource ToolBtn}" Tag="#FF9500" Click="Color_Click" ToolTip="橙色"><Border Width="14" Height="14" Background="#FF9500" CornerRadius="3"/></Button>
         <Button Style="{StaticResource ToolBtn}" Tag="#FFCC00" Click="Color_Click" ToolTip="黄色"><Border Width="14" Height="14" Background="#FFCC00" CornerRadius="3"/></Button>
         <Button Style="{StaticResource ToolBtn}" Tag="#34C759" Click="Color_Click" ToolTip="绿色"><Border Width="14" Height="14" Background="#34C759" CornerRadius="3"/></Button>
         <Button Style="{StaticResource ToolBtn}" Tag="#007AFF" Click="Color_Click" ToolTip="蓝色"><Border Width="14" Height="14" Background="#007AFF" CornerRadius="3"/></Button>
-        <Button Style="{StaticResource ToolBtn}" Tag="#AF52DE" Click="Color_Click" ToolTip="紫色"><Border Width="14" Height="14" Background="#AF52DE" CornerRadius="3"/></Button>
         <Button Style="{StaticResource ToolBtn}" Tag="#000000" Click="Color_Click" ToolTip="黑色"><Border Width="14" Height="14" Background="#000000" CornerRadius="3" BorderBrush="#888" BorderThickness="1"/></Button>
         <Button Style="{StaticResource ToolBtn}" Tag="#FFFFFF" Click="Color_Click" ToolTip="白色"><Border Width="14" Height="14" Background="#FFFFFF" CornerRadius="3"/></Button>
-        <ComboBox x:Name="WidthBox" Width="50" FontSize="12" Margin="4,0" VerticalAlignment="Center" ToolTip="线宽" SelectionChanged="WidthBox_Changed"/>
-        <ComboBox x:Name="FontBox" Width="50" FontSize="12" Margin="2,0" VerticalAlignment="Center" ToolTip="字号" SelectionChanged="FontBox_Changed"/>
+        <!-- 固定高度：避免无限约束 Measure 时虚拟化面板展开所有项导致 DesiredSize 漂移 -->
+        <ComboBox x:Name="WidthBox" Width="50" Height="24" FontSize="12" Margin="4,0" VerticalAlignment="Center" ToolTip="线宽" SelectionChanged="WidthBox_Changed"/>
+        <ComboBox x:Name="FontBox" Width="50" Height="24" FontSize="12" Margin="2,0" VerticalAlignment="Center" ToolTip="字号" SelectionChanged="FontBox_Changed"/>
         <Border Style="{StaticResource Sep}"/>
         <Button x:Name="UndoBtn" Style="{StaticResource ToolBtn}" Click="Undo_Click" ToolTip="撤销 (Ctrl+Z)">
-          <TextBlock Text="↶" FontSize="16" Foreground="#EEEEEE"/>
+          <Path Data="M4,8 h7 a4.5,4.5 0 1 1 0,9 H7 M4,8 l3,-3 M4,8 l3,3" Stroke="#E8E8E8" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="18" Height="18" Stretch="Uniform"/>
         </Button>
         <Button x:Name="RedoBtn" Style="{StaticResource ToolBtn}" Click="Redo_Click" ToolTip="重做 (Ctrl+Y)">
-          <TextBlock Text="↷" FontSize="16" Foreground="#EEEEEE"/>
+          <Path Data="M14,8 H7 a4.5,4.5 0 1 0 0,9 h4 M14,8 l-3,-3 M14,8 l-3,3" Stroke="#E8E8E8" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="18" Height="18" Stretch="Uniform"/>
         </Button>
         <Border Style="{StaticResource Sep}"/>
-        <Button Style="{StaticResource ToolBtn}" Content="贴图" Click="Pin_Click" ToolTip="钉到屏幕"/>
-        <Button Style="{StaticResource ToolBtn}" Content="长截图" Click="Scroll_Click" ToolTip="滚动长截图"/>
-        <Button Style="{StaticResource ToolBtn}" Content="OCR" Click="Ocr_Click" ToolTip="识别选区文字"/>
+        <Button Style="{StaticResource ToolBtn}" Click="Pin_Click" ToolTip="贴图钉屏" AutomationProperties.Name="贴图">
+          <Path Data="M6,2 H12 V5 H11 V9 L13,11 V12 H5 V11 L7,9 V5 H6 Z M8,12 V15" Stroke="#E8E8E8" StrokeThickness="1.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" Width="18" Height="18" Stretch="Uniform"/>
+        </Button>
+        <Button Style="{StaticResource ToolBtn}" Click="Scroll_Click" ToolTip="滚动长截图" AutomationProperties.Name="长截图">
+          <Path Data="M4,2 h10 v12 h-10 z M7,5.5 l2,2 l2,-2 M7,9.5 l2,2 l2,-2" Stroke="#E8E8E8" StrokeThickness="1.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="18" Height="18" Stretch="Uniform"/>
+        </Button>
+        <Button Style="{StaticResource ToolBtn}" Click="Ocr_Click" ToolTip="OCR 识别选区文字" AutomationProperties.Name="OCR">
+          <Path Data="M2,5 V2 h3 M13,2 h3 v3 M16,11 v3 h-3 M5,14 H2 v-3 M6,6 h6 M6,9 h6 M6,12 h4" Stroke="#E8E8E8" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="18" Height="18" Stretch="Uniform"/>
+        </Button>
         <Border Style="{StaticResource Sep}"/>
-        <Button Style="{StaticResource ToolBtn}" Content="保存" Click="Save_Click" ToolTip="保存 (Ctrl+S)"/>
-        <Button Style="{StaticResource ToolBtn}" Content="复制" Click="Copy_Click" ToolTip="复制并关闭 (Enter)" FontWeight="Bold"/>
-        <Button Style="{StaticResource ToolBtn}" Content="✕" Click="Cancel_Click" ToolTip="取消 (Esc)"/>
+        <Button Style="{StaticResource ToolBtn}" Click="Save_Click" ToolTip="保存 (Ctrl+S)" AutomationProperties.Name="保存">
+          <Path Data="M3,2 h10 l3,3 v11 h-13 z M6,2 v4 h6 V2 M6,16 v-5 h8 v5" Stroke="#E8E8E8" StrokeThickness="1.5" StrokeLineJoin="Round" Width="18" Height="18" Stretch="Uniform"/>
+        </Button>
+        <Button Style="{StaticResource ToolBtn}" Click="Copy_Click" ToolTip="完成并复制 (Enter/双击)" AutomationProperties.Name="复制">
+          <Path Data="M3,9 l4,4 l8,-9" Stroke="#34C759" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="18" Height="18" Stretch="Uniform"/>
+        </Button>
+        <Button Style="{StaticResource ToolBtn}" Click="Cancel_Click" ToolTip="取消 (Esc/右键空白)" AutomationProperties.Name="取消">
+          <Path Data="M4,4 L14,14 M14,4 L4,14" Stroke="#FF3B30" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="18" Height="18" Stretch="Uniform"/>
+        </Button>
       </StackPanel>
     </Border>
     <Border x:Name="ScrollHint" Background="#E6202020" CornerRadius="6" Padding="10,6"

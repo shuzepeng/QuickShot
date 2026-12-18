@@ -221,17 +221,22 @@ public partial class OverlayWindow : Window
         {
             Toolbar.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             var ts = Toolbar.DesiredSize;
-            double left = Math.Clamp(selDip.X, 4, Math.Max(4, cw - ts.Width - 4));
+            if (ts.Height > 120 || ts.Width > cw) { Toolbar.Measure(new Size(cw, ch)); ts = Toolbar.DesiredSize; }
+            // 对齐 QQ/微信：工具栏贴选区右下角；下方放不下翻到上方，再放不下收入选区内底部
+            double left = Math.Clamp(selDip.Right - ts.Width, 4, Math.Max(4, cw - ts.Width - 4));
             double top = selDip.Bottom + 8;
             if (top + ts.Height > ch - 4) top = selDip.Y - ts.Height - 8;
-            if (top < 4) top = Math.Max(4, ch - ts.Height - 4);
+            if (top < 4) top = Math.Max(4, selDip.Bottom - ts.Height - 8);
             Toolbar.Margin = new Thickness(left, top, 0, 0);
         }
         if (ScrollHint.Visibility == Visibility.Visible)
         {
-            double left = Math.Clamp(selDip.X, 4, Math.Max(4, cw - 360));
-            double top = Math.Min(selDip.Bottom + 8, ch - 36);
-            ScrollHint.Margin = new Thickness(left, Math.Max(4, top), 0, 0);
+            ScrollHint.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            var hs = ScrollHint.DesiredSize;
+            double left = Math.Clamp(selDip.Right - hs.Width, 4, Math.Max(4, cw - hs.Width - 4));
+            double top = selDip.Bottom + 8;
+            if (top + hs.Height > ch - 4) top = Math.Max(4, selDip.Y - hs.Height - 8);
+            ScrollHint.Margin = new Thickness(left, top, 0, 0);
         }
 
         foreach (var child in ToolbarPanel.Children)
