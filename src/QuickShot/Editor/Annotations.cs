@@ -221,7 +221,7 @@ public sealed class OutlineAnnotation : Annotation
     public OutlineAnnotation(Int32Rect bounds) { Bounds = bounds; }
     public override void Render(DrawingContext dc)
     {
-        var pen = new Pen(new SolidColorBrush(Color.FromRgb(0x9A, 0x9A, 0x9A)), 1.5) { DashStyle = new DashStyle(new double[] { 4, 3 }, 0) };
+        var pen = new Pen(new SolidColorBrush(Color.FromRgb(0x2B, 0x7F, 0xFF)), 1.5) { DashStyle = new DashStyle(new double[] { 4, 3 }, 0) };
         dc.DrawRectangle(null, pen, new Rect(Bounds.X, Bounds.Y, Bounds.Width, Bounds.Height));
     }
     public override bool HitTest(Point p) => false;

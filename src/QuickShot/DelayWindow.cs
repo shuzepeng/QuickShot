@@ -43,12 +43,12 @@ public sealed class DelayWindow : Window
         panel.Children.Add(new TextBlock
         {
             Text = "延时截图 · Esc 取消",
-            FontSize = 13, Foreground = new SolidColorBrush(Color.FromRgb(0xBB, 0xBB, 0xBB)),
+            FontSize = 13, Foreground = new SolidColorBrush(Color.FromArgb(0x99, 0xFF, 0xFF, 0xFF)),
             HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 4, 0, 0),
         });
         Content = new Border
         {
-            Background = new SolidColorBrush(Color.FromArgb(0xDD, 0x1E, 0x1E, 0x1E)),
+            Background = new SolidColorBrush(Color.FromArgb(0xDD, 0x00, 0x00, 0x00)),
             CornerRadius = new CornerRadius(10),
             Child = panel,
         };

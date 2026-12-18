@@ -26,7 +26,6 @@ public partial class OverlayWindow : Window
     public MonitorInfo Monitor { get; }
     private double _dpi;
     private readonly Rectangle[] _handles = new Rectangle[8];
-    private bool _updatingUi;
     private bool _dragging;
     private int _lastAnnCount = -1;
     private Annotation? _lastDraft;
@@ -56,13 +55,11 @@ public partial class OverlayWindow : Window
             _handles[i] = h;
             HandleCanvas.Children.Add(h);
         }
-        WidthBox.ItemsSource = new double[] { 2, 3, 4, 6, 8, 12 };
-        WidthBox.SelectedItem = s.StrokeWidth;
-        FontBox.ItemsSource = new double[] { 14, 18, 24, 32, 48 };
-        FontBox.SelectedItem = s.FontSize;
-
         _s.Changed += Refresh;
         _s.TextEditRequested += OnTextEditRequested;
+        // 布局完成后按实际尺寸重锚定（不依赖 Measure/DesiredSize）
+        Toolbar.LayoutUpdated += (_, _) => PositionToolbar();
+        ScrollHint.LayoutUpdated += (_, _) => PositionToolbar();
         Root.MouseMove += OnMouseMove;
         Root.MouseLeftButtonDown += OnMouseDown;
         Root.MouseLeftButtonUp += OnMouseUp;
@@ -107,7 +104,6 @@ public partial class OverlayWindow : Window
         if (_hasLastState && state.Equals(_lastState)) return;
         _lastState = state;
         _hasLastState = true;
-        _updatingUi = true;
         double cw = Root.Width, ch = Root.Height;
         bool sel = _s.HasSelection;
         var selDip = sel ? ToDip(_s.Selection) : new Rect();
@@ -173,7 +169,6 @@ public partial class OverlayWindow : Window
             AnnLayer.InvalidateVisual();
         }
         RefreshToolbar(selDip, cw, ch);
-        _updatingUi = false;
     }
 
     private static void SetRect(Rectangle r, double x, double y, double w, double h)
@@ -216,28 +211,7 @@ public partial class OverlayWindow : Window
         bool idle = !_s.IsDragging;
         Toolbar.Visibility = normal && centerHere && idle && _editBox == null ? Visibility.Visible : Visibility.Collapsed;
         ScrollHint.Visibility = !normal && centerHere && idle ? Visibility.Visible : Visibility.Collapsed;
-
-        if (Toolbar.Visibility == Visibility.Visible)
-        {
-            Toolbar.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-            var ts = Toolbar.DesiredSize;
-            if (ts.Height > 120 || ts.Width > cw) { Toolbar.Measure(new Size(cw, ch)); ts = Toolbar.DesiredSize; }
-            // 对齐 QQ/微信：工具栏贴选区右下角；下方放不下翻到上方，再放不下收入选区内底部
-            double left = Math.Clamp(selDip.Right - ts.Width, 4, Math.Max(4, cw - ts.Width - 4));
-            double top = selDip.Bottom + 8;
-            if (top + ts.Height > ch - 4) top = selDip.Y - ts.Height - 8;
-            if (top < 4) top = Math.Max(4, selDip.Bottom - ts.Height - 8);
-            Toolbar.Margin = new Thickness(left, top, 0, 0);
-        }
-        if (ScrollHint.Visibility == Visibility.Visible)
-        {
-            ScrollHint.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-            var hs = ScrollHint.DesiredSize;
-            double left = Math.Clamp(selDip.Right - hs.Width, 4, Math.Max(4, cw - hs.Width - 4));
-            double top = selDip.Bottom + 8;
-            if (top + hs.Height > ch - 4) top = Math.Max(4, selDip.Y - hs.Height - 8);
-            ScrollHint.Margin = new Thickness(left, top, 0, 0);
-        }
+        PositionToolbar();
 
         foreach (var child in ToolbarPanel.Children)
         {
@@ -249,10 +223,38 @@ public partial class OverlayWindow : Window
         }
         UndoBtn.IsEnabled = _s.CanUndo;
         RedoBtn.IsEnabled = _s.CanRedo;
-        if (WidthBox.SelectedItem is not double || (double)WidthBox.SelectedItem != _s.StrokeWidth)
-            WidthBox.SelectedItem = _s.StrokeWidth;
-        if (FontBox.SelectedItem is not double || (double)FontBox.SelectedItem != _s.FontSize)
-            FontBox.SelectedItem = _s.FontSize;
+    }
+
+    /// <summary>以实际渲染尺寸 + 选区锚定工具栏（Canvas 坐标），不依赖 Measure/DesiredSize，杜绝期望尺寸漂移。</summary>
+    private void PositionToolbar()
+    {
+        if (!_s.HasSelection) return;
+        double cw = Root.Width, ch = Root.Height;
+        var selDip = ToDip(_s.Selection);
+        if (Toolbar.Visibility == Visibility.Visible)
+        {
+            double w = Toolbar.ActualWidth, h = Toolbar.ActualHeight;
+            if (w > 0 && h > 0)
+            {
+                // 对齐 QQ/微信：贴选区右下角；下方不足翻上方，再不足收入选区内底部
+                double left = Math.Clamp(selDip.Right - w, 4, Math.Max(4, cw - w - 4));
+                double top = selDip.Bottom + 8;
+                if (top + h > ch - 4) top = selDip.Y - h - 8;
+                if (top < 4) top = Math.Max(4, selDip.Bottom - h - 8);
+                Canvas.SetLeft(Toolbar, left); Canvas.SetTop(Toolbar, top);
+            }
+        }
+        if (ScrollHint.Visibility == Visibility.Visible)
+        {
+            double w = ScrollHint.ActualWidth, h = ScrollHint.ActualHeight;
+            if (w > 0 && h > 0)
+            {
+                double left = Math.Clamp(selDip.Right - w, 4, Math.Max(4, cw - w - 4));
+                double top = selDip.Bottom + 8;
+                if (top + h > ch - 4) top = Math.Max(4, selDip.Y - h - 8);
+                Canvas.SetLeft(ScrollHint, left); Canvas.SetTop(ScrollHint, top);
+            }
+        }
     }
 
     // ---------- 鼠标 ----------
@@ -397,16 +399,6 @@ public partial class OverlayWindow : Window
             _s.Color = (Color)ColorConverter.ConvertFromString(hex);
             Refresh();
         }
-    }
-
-    private void WidthBox_Changed(object sender, SelectionChangedEventArgs e)
-    {
-        if (!_updatingUi && WidthBox.SelectedItem is double d) _s.StrokeWidth = d;
-    }
-
-    private void FontBox_Changed(object sender, SelectionChangedEventArgs e)
-    {
-        if (!_updatingUi && FontBox.SelectedItem is double d) _s.FontSize = d;
     }
 
     private void Undo_Click(object sender, RoutedEventArgs e) => _s.Undo();

@@ -26,7 +26,7 @@ public sealed class ScrollProgressWindow : Window
 
         _thumb = new Image { Stretch = Stretch.Uniform, MaxHeight = 210 };
         RenderOptions.SetBitmapScalingMode(_thumb, BitmapScalingMode.HighQuality);
-        _stats = new TextBlock { Margin = new Thickness(0, 6, 0, 6), Foreground = Brushes.Gray, FontSize = 12, TextWrapping = TextWrapping.Wrap };
+        _stats = new TextBlock { Margin = new Thickness(0, 6, 0, 6), Foreground = new SolidColorBrush(Color.FromArgb(0x99, 0x00, 0x00, 0x00)), FontSize = 12, TextWrapping = TextWrapping.Wrap };
         var stop = new Button { Content = "停止并完成", Padding = new Thickness(10, 4, 10, 4), Margin = new Thickness(0, 0, 8, 0) };
         stop.Click += (_, _) => controller.Finish();
         var cancel = new Button { Content = "取消", Padding = new Thickness(10, 4, 10, 4) };
@@ -35,7 +35,7 @@ public sealed class ScrollProgressWindow : Window
         buttons.Children.Add(stop); buttons.Children.Add(cancel);
         var panel = new StackPanel { Margin = new Thickness(10) };
         panel.Children.Add(new TextBlock { Text = "正在滚动拼接…", FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 6) });
-        panel.Children.Add(new Border { Child = _thumb, Background = new SolidColorBrush(Color.FromRgb(0xF0, 0xF0, 0xF0)), MinHeight = 120 });
+        panel.Children.Add(new Border { Child = _thumb, Background = Brushes.White, MinHeight = 120 });
         panel.Children.Add(_stats);
         panel.Children.Add(buttons);
         Content = panel;

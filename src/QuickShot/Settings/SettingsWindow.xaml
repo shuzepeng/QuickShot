@@ -2,10 +2,10 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="QuickShot 设置" Width="680" Height="780" MinWidth="620" MinHeight="600"
-        WindowStartupLocation="CenterScreen" Background="#FAFAFA">
+        WindowStartupLocation="CenterScreen" Background="#FFFFFF">
   <DockPanel Margin="14">
     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-      <TextBlock x:Name="Status" Foreground="#CC0000" VerticalAlignment="Center" Margin="0,0,12,0"/>
+      <TextBlock x:Name="Status" Foreground="#FF3B30" VerticalAlignment="Center" Margin="0,0,12,0"/>
       <Button Content="保存" Click="Save_Click" Padding="20,6" Margin="4,0" IsDefault="True"/>
       <Button Content="取消" Click="Cancel_Click" Padding="20,6" Margin="4,0" IsCancel="True"/>
     </StackPanel>
@@ -28,8 +28,8 @@
               <TextBlock Text="命名模板" Width="90" VerticalAlignment="Center"/>
               <TextBox x:Name="TemplateBox" TextChanged="Template_Changed" VerticalAlignment="Center"/>
             </DockPanel>
-            <TextBlock x:Name="TemplatePreview" Foreground="#00AA77" Margin="90,2,0,2" FontFamily="Consolas"/>
-            <TextBlock Foreground="#888888" FontSize="11" Margin="90,0,0,6" TextWrapping="Wrap"
+            <TextBlock x:Name="TemplatePreview" Foreground="#2B7FFF" Margin="90,2,0,2" FontFamily="Consolas"/>
+            <TextBlock Foreground="#99000000" FontSize="11" Margin="90,0,0,6" TextWrapping="Wrap"
                        Text="可用 token：{date} {time} {datetime} {yyyy} {MM} {dd} {HH} {mm} {ss} {seq}(自动序号) {w} {h}"/>
             <StackPanel Orientation="Horizontal" Margin="0,4">
               <TextBlock Text="图片格式" Width="90" VerticalAlignment="Center"/>

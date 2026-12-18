@@ -15,7 +15,7 @@ public sealed class LoupeControl : Border
 
     public LoupeControl()
     {
-        Background = new SolidColorBrush(Color.FromArgb(0xEE, 0x1F, 0x1F, 0x1F));
+        Background = new SolidColorBrush(Color.FromArgb(0xEE, 0x00, 0x00, 0x00));
         BorderBrush = new SolidColorBrush(Color.FromRgb(0x2B, 0x7F, 0xFF));
         BorderThickness = new Thickness(1);
         CornerRadius = new CornerRadius(4);
@@ -37,16 +37,16 @@ public sealed class LoupeControl : Border
         { X1 = ZoomSize / 2.0, X2 = ZoomSize / 2.0, Y1 = 0, Y2 = ZoomSize, Stroke = Brushes.White, StrokeThickness = 1, Opacity = 0.55 };
         var center = new System.Windows.Shapes.Rectangle
         {
-            Width = 6, Height = 6, Stroke = Brushes.Lime, StrokeThickness = 1,
+            Width = 6, Height = 6, Stroke = new SolidColorBrush(Color.FromRgb(0x2B, 0x7F, 0xFF)), StrokeThickness = 1,
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
         };
         grid.Children.Add(crossH); grid.Children.Add(crossV); grid.Children.Add(center);
 
         var panel = new StackPanel { Margin = new Thickness(0, 5, 0, 0) };
         _hex = new TextBlock { Foreground = Brushes.White, FontSize = 13, FontWeight = FontWeights.Bold, FontFamily = new FontFamily("Consolas") };
-        _rgb = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(0xBB, 0xBB, 0xBB)), FontSize = 11, FontFamily = new FontFamily("Consolas") };
-        _pos = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(0xBB, 0xBB, 0xBB)), FontSize = 11, FontFamily = new FontFamily("Consolas") };
-        _extra = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(0x8F, 0xC7, 0xFF)), FontSize = 11, TextWrapping = TextWrapping.Wrap };
+        _rgb = new TextBlock { Foreground = new SolidColorBrush(Color.FromArgb(0x99, 0xFF, 0xFF, 0xFF)), FontSize = 11, FontFamily = new FontFamily("Consolas") };
+        _pos = new TextBlock { Foreground = new SolidColorBrush(Color.FromArgb(0x99, 0xFF, 0xFF, 0xFF)), FontSize = 11, FontFamily = new FontFamily("Consolas") };
+        _extra = new TextBlock { Foreground = new SolidColorBrush(Color.FromRgb(0x2B, 0x7F, 0xFF)), FontSize = 11, TextWrapping = TextWrapping.Wrap };
         panel.Children.Add(_hex); panel.Children.Add(_rgb); panel.Children.Add(_pos); panel.Children.Add(_extra);
 
         var root = new StackPanel();

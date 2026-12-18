@@ -4,7 +4,7 @@
         Title="OCR 识别结果" Width="640" Height="480"
         WindowStartupLocation="CenterScreen">
   <DockPanel Margin="10">
-    <TextBlock x:Name="Info" DockPanel.Dock="Top" Foreground="#666" Margin="0,0,0,8" TextWrapping="Wrap"/>
+    <TextBlock x:Name="Info" DockPanel.Dock="Top" Foreground="#99000000" Margin="0,0,0,8" TextWrapping="Wrap"/>
     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
       <Button Content="复制文本" Click="Copy_Click" Padding="14,5" Margin="4,0"/>
       <Button Content="关闭" Click="Close_Click" Padding="14,5" Margin="4,0"/>
