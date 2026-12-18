@@ -30,6 +30,9 @@ public partial class OverlayWindow : Window
     private bool _dragging;
     private int _lastAnnCount = -1;
     private Annotation? _lastDraft;
+    private bool _hasLastState;
+    private (Int32Rect sel, bool has, EditorTool tool, int ann, Annotation? draft, WindowInfo? hover,
+        bool drag, bool undo, bool redo, Color color, double sw, double fs, SessionMode mode, bool edit, double dpi) _lastState;
     private TextBox? _editBox;
     private Point _editPhysical;
 
@@ -96,6 +99,14 @@ public partial class OverlayWindow : Window
 
     private void Refresh()
     {
+        RefreshLoupe(); // 放大镜需跟随鼠标空移，不受状态守卫限制
+        // 状态未变化（仅鼠标空移）时直接返回：避免逐帧 Measure/布局/重绘引起闪烁
+        var state = (_s.Selection, _s.HasSelection, _s.Tool, _s.Annotations.Count, _s.Draft, _s.HoverWindow,
+            _s.IsDragging, _s.CanUndo, _s.CanRedo, _s.Color, _s.StrokeWidth, _s.FontSize, _s.Mode,
+            _editBox != null, _dpi);
+        if (_hasLastState && state.Equals(_lastState)) return;
+        _lastState = state;
+        _hasLastState = true;
         _updatingUi = true;
         double cw = Root.Width, ch = Root.Height;
         bool sel = _s.HasSelection;
@@ -161,7 +172,6 @@ public partial class OverlayWindow : Window
             _lastDraft = _s.Draft;
             AnnLayer.InvalidateVisual();
         }
-        RefreshLoupe();
         RefreshToolbar(selDip, cw, ch);
         _updatingUi = false;
     }
