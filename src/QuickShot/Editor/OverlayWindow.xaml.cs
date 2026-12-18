@@ -29,6 +29,10 @@ public partial class OverlayWindow : Window
     private bool _dragging;
     private int _lastAnnCount = -1;
     private Annotation? _lastDraft;
+    private bool _gripDragging;
+    private Point _gripStart, _gripOrig;
+    private Point? _manualToolbarPos;
+    private Int32Rect _lastSelForToolbar;
     private bool _hasLastState;
     private (Int32Rect sel, bool has, EditorTool tool, int ann, Annotation? draft, WindowInfo? hover,
         bool drag, bool undo, bool redo, Color color, double sw, double fs, SessionMode mode, bool edit, double dpi) _lastState;
@@ -204,6 +208,7 @@ public partial class OverlayWindow : Window
 
     private void RefreshToolbar(Rect selDip, double cw, double ch)
     {
+        if (_s.Selection != _lastSelForToolbar) { _manualToolbarPos = null; _lastSelForToolbar = _s.Selection; }
         bool centerHere = _s.HasSelection &&
             _s.MonitorAt(new Point(_s.Selection.X + _s.Selection.Width / 2.0, _s.Selection.Y + _s.Selection.Height / 2.0)) == Monitor;
         bool normal = _s.Mode == SessionMode.Normal;
@@ -236,11 +241,20 @@ public partial class OverlayWindow : Window
             double w = Toolbar.ActualWidth, h = Toolbar.ActualHeight;
             if (w > 0 && h > 0)
             {
-                // 对齐 QQ/微信：贴选区右下角；下方不足翻上方，再不足收入选区内底部
-                double left = Math.Clamp(selDip.Right - w, 4, Math.Max(4, cw - w - 4));
-                double top = selDip.Bottom + 8;
-                if (top + h > ch - 4) top = selDip.Y - h - 8;
-                if (top < 4) top = Math.Max(4, selDip.Bottom - h - 8);
+                double left, top;
+                if (_manualToolbarPos is Point mp)
+                {
+                    left = Math.Clamp(mp.X, 0, Math.Max(0, cw - w));
+                    top = Math.Clamp(mp.Y, 0, Math.Max(0, ch - h));
+                }
+                else
+                {
+                    // 对齐 QQ/微信：贴选区右下角；下方不足翻上方，再不足收入选区内底部
+                    left = Math.Clamp(selDip.Right - w, 4, Math.Max(4, cw - w - 4));
+                    top = selDip.Bottom + 8;
+                    if (top + h > ch - 4) top = selDip.Y - h - 8;
+                    if (top < 4) top = Math.Max(4, selDip.Bottom - h - 8);
+                }
                 Canvas.SetLeft(Toolbar, left); Canvas.SetTop(Toolbar, top);
             }
         }
@@ -402,6 +416,37 @@ public partial class OverlayWindow : Window
     }
 
     private void Undo_Click(object sender, RoutedEventArgs e) => _s.Undo();
+
+    // ---------- 工具栏拖拽把手 ----------
+    private void Grip_Down(object sender, MouseButtonEventArgs e)
+    {
+        e.Handled = true;
+        _gripDragging = true;
+        _gripStart = e.GetPosition(ToolbarCanvas);
+        _gripOrig = new Point(Canvas.GetLeft(Toolbar), Canvas.GetTop(Toolbar));
+        DragGrip.CaptureMouse();
+    }
+
+    private void Grip_Move(object sender, MouseEventArgs e)
+    {
+        if (!_gripDragging) return;
+        e.Handled = true;
+        var p = e.GetPosition(ToolbarCanvas);
+        double nx = _gripOrig.X + (p.X - _gripStart.X);
+        double ny = _gripOrig.Y + (p.Y - _gripStart.Y);
+        nx = Math.Clamp(nx, 0, Math.Max(0, Root.Width - Toolbar.ActualWidth));
+        ny = Math.Clamp(ny, 0, Math.Max(0, Root.Height - Toolbar.ActualHeight));
+        Canvas.SetLeft(Toolbar, nx); Canvas.SetTop(Toolbar, ny);
+        _manualToolbarPos = new Point(nx, ny);
+    }
+
+    private void Grip_Up(object sender, MouseButtonEventArgs e)
+    {
+        if (!_gripDragging) return;
+        _gripDragging = false;
+        DragGrip.ReleaseMouseCapture();
+        e.Handled = true;
+    }
     private void Redo_Click(object sender, RoutedEventArgs e) => _s.Redo();
     private void Pin_Click(object sender, RoutedEventArgs e) => _s.Commit("pin");
     private void Scroll_Click(object sender, RoutedEventArgs e) => _s.Commit("scroll");

@@ -11,8 +11,10 @@
       <Setter Property="Background" Value="Transparent"/>
       <Setter Property="Foreground" Value="#FFFFFF"/>
       <Setter Property="BorderThickness" Value="0"/>
-      <Setter Property="Padding" Value="5,3"/>
+      <Setter Property="Padding" Value="6,4"/>
       <Setter Property="Margin" Value="1,0"/>
+      <Setter Property="MinWidth" Value="28"/>
+      <Setter Property="MinHeight" Value="28"/>
       <Setter Property="FontSize" Value="12"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Focusable" Value="False"/>
@@ -67,6 +69,12 @@
     <Border x:Name="Toolbar" Background="#F2000000" CornerRadius="6" Padding="4"
             Visibility="Collapsed" BorderBrush="#3AFFFFFF" BorderThickness="1">
       <StackPanel x:Name="ToolbarPanel" Orientation="Horizontal">
+        <Border x:Name="DragGrip" Width="20" Height="28" Background="Transparent" Cursor="SizeAll" ToolTip="拖拽移动工具栏"
+                MouseLeftButtonDown="Grip_Down" MouseMove="Grip_Move" MouseLeftButtonUp="Grip_Up">
+          <Path Data="M4,4 h2 v2 h-2 z M9,4 h2 v2 h-2 z M14,4 h2 v2 h-2 z M4,9 h2 v2 h-2 z M9,9 h2 v2 h-2 z M14,9 h2 v2 h-2 z M4,14 h2 v2 h-2 z M9,14 h2 v2 h-2 z M14,14 h2 v2 h-2 z"
+                Fill="#99FFFFFF" Width="18" Height="18" Stretch="Uniform"/>
+        </Border>
+        <Border Style="{StaticResource Sep}"/>
         <Button x:Name="ToolRect" Style="{StaticResource ToolBtn}" Tag="Rect" Click="Tool_Click" ToolTip="矩形 (R)">
           <Path Data="M3,4 H15 V14 H3 Z" Stroke="#FFFFFF" StrokeThickness="1.6" StrokeLineJoin="Round" Width="18" Height="18" Stretch="Uniform"/>
         </Button>
@@ -126,11 +134,11 @@
         <Button Style="{StaticResource ToolBtn}" Click="Save_Click" ToolTip="保存 (Ctrl+S)" AutomationProperties.Name="保存">
           <Path Data="M3,2 h10 l3,3 v11 h-13 z M6,2 v4 h6 V2 M6,16 v-5 h8 v5" Stroke="#FFFFFF" StrokeThickness="1.5" StrokeLineJoin="Round" Width="18" Height="18" Stretch="Uniform"/>
         </Button>
-        <Button Style="{StaticResource ToolBtn}" Click="Copy_Click" ToolTip="完成并复制 (Enter/双击)" AutomationProperties.Name="复制">
-          <Path Data="M3,9 l4,4 l8,-9" Stroke="#2B7FFF" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="18" Height="18" Stretch="Uniform"/>
-        </Button>
         <Button Style="{StaticResource ToolBtn}" Click="Cancel_Click" ToolTip="取消 (Esc/右键空白)" AutomationProperties.Name="取消">
           <Path Data="M4,4 L14,14 M14,4 L4,14" Stroke="#FF3B30" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="18" Height="18" Stretch="Uniform"/>
+        </Button>
+        <Button Style="{StaticResource ToolBtn}" Click="Copy_Click" ToolTip="完成并复制 (Enter/双击)" AutomationProperties.Name="复制">
+          <Path Data="M3,9 l4,4 l8,-9" Stroke="#2B7FFF" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="18" Height="18" Stretch="Uniform"/>
         </Button>
       </StackPanel>
     </Border>
